@@ -3,22 +3,22 @@ from pydub import AudioSegment
 from supertonic import TTS
 from PyPDF2 import PdfReader
 from text import get_text
-#import os
-from send2trash import send2trash
+import os
+#from send2trash import send2trash
 
 if len(sys.argv) < 2:
     print("how to use the scrip: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
     sys.exit(1)
 
-if len(sys.argv) >= 3:
+elif len(sys.argv) >= 3:
     output = sys.argv[2]
     source =sys.argv[1]
 
-if len(sys.argv) == 2:
+else:
     source=sys.argv[1]
     output= "results"
 
-def tts(source:str,output_dir:str)-> None:
+def main(source:str,output_dir:str)-> None:
     dict= get_text (source)
     
     for key in dict:
@@ -45,8 +45,8 @@ def tts(source:str,output_dir:str)-> None:
         
         # convert the .wav file to an .mp3 file and deleting (Send2Trash) the .wav file
         AudioSegment.from_wav(f"{output_dir}/{title_wav}").export(f"{output_dir}/{title_mp3}", format="mp3")
-        #os.remove(f"{output_dir}/{title_wav}") # delete the file completle
-        send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
+        os.remove(f"{output_dir}/{title_wav}") # delete the file completle
+        #send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
 
-tts(source,output)
+main(source,output)
 sys.exit(0)
