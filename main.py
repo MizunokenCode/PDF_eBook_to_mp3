@@ -6,6 +6,7 @@ from text import get_text
 #import os
 from send2trash import send2trash
 output = "results"
+source ="input/Jack of all trades.pdf"
 
 def tts(path):
     dict= get_text (path)
@@ -38,4 +39,4 @@ def tts(path):
         #os.remove(f"{output_dir}/{title_wav}") # delete the file completle
         send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
 
-tts("input/Jack of all trades page 1.pdf")
+tts(source)

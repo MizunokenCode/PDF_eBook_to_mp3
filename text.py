@@ -9,12 +9,12 @@ from PyPDF2 import PdfReader
 def get_text(path,):
     content = ""
     reader =PdfReader(path)
-    number = len(reader.pages)
-    for i in range(0,number):
+    num_pages = len(reader.pages)
+    for i in range(0,num_pages):
         page = reader.pages[i]
-        content = content + page.extract_text()
+        content = content + page.extract_text() + "\n"
 
-    split_by_line = content.splitlines()
+    split_by_line:list = content.splitlines()
     
     chapters ={}
     chap_line = ""
@@ -23,8 +23,10 @@ def get_text(path,):
             chap_line = line
             chapters[chap_line] = line
         elif "□" in line:
-            chapters.update({chap_line:chapters[chap_line]+" "})
+            chapters.update({chap_line:chapters[chap_line]+ "\n"})
         else:
-            chapters.update({chap_line:chapters[chap_line]+" "+ line})
+            chapters.update({chap_line:chapters[chap_line]+ "\n" + line})
 
     return chapters
+
+#print(get_text("input/Jack of all trades.pdf"))
