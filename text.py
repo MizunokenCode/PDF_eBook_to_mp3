@@ -28,5 +28,3 @@ def get_text(path,):
             chapters.update({chap_line:chapters[chap_line]+ "\n" + line})
 
     return chapters
-
-#print(get_text("input/Jack of all trades.pdf"))

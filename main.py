@@ -1,15 +1,25 @@
+import sys
 from pydub import AudioSegment
-#from pathlib import Path
 from supertonic import TTS
 from PyPDF2 import PdfReader
 from text import get_text
 #import os
 from send2trash import send2trash
-output = "results"
-source ="input/Jack of all trades.pdf"
 
-def tts(path):
-    dict= get_text (path)
+if len(sys.argv) < 2:
+    print("how to use the scrip: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
+    sys.exit(1)
+
+if len(sys.argv) >= 3:
+    output = sys.argv[2]
+    source =sys.argv[1]
+
+if len(sys.argv) == 2:
+    source=sys.argv[1]
+    output= "results"
+
+def tts(source:str,output_dir:str)-> None:
+    dict= get_text (source)
     
     for key in dict:
         title_wav = key + ".wav"
@@ -29,7 +39,6 @@ def tts(path):
         # duration: np.ndarray, shape = (1,)
 
         # Save to file
-        output_dir = output
         #output_dir.mkdir(exist_ok=True)
         tts.save_audio(wav,f"{output_dir}/{title_wav}")
         print(f"Generated {duration[0]:.2f}s of audio") 
@@ -39,4 +48,5 @@ def tts(path):
         #os.remove(f"{output_dir}/{title_wav}") # delete the file completle
         send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
 
-tts(source)
+tts(source,output)
+sys.exit(0)
