@@ -4,7 +4,6 @@ from supertonic import TTS
 from PyPDF2 import PdfReader
 from text import get_text
 import os
-#from send2trash import send2trash
 
 
 
@@ -36,12 +35,11 @@ def tts(source:str,output_dir:str)-> None:
         # convert the .wav file to an .mp3 file and deleting (Send2Trash) the .wav file
         AudioSegment.from_wav(f"{output_dir}/{title_wav}").export(f"{output_dir}/{title_mp3}", format="mp3")
         os.remove(f"{output_dir}/{title_wav}") # delete the file completle
-        #send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
 
 def CLI_check()-> tuple[str:str]: # outputs first the source than the output
     
     if len(sys.argv) < 2:
-        print("how to use the scrip: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
+        print("how to use the script: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
         sys.exit(1)
 
     elif len(sys.argv) >= 3:
