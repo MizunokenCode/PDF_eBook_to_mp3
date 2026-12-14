@@ -6,19 +6,9 @@ from text import get_text
 import os
 #from send2trash import send2trash
 
-if len(sys.argv) < 2:
-    print("how to use the scrip: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
-    sys.exit(1)
 
-elif len(sys.argv) >= 3:
-    output = sys.argv[2]
-    source =sys.argv[1]
 
-else:
-    source=sys.argv[1]
-    output= "results"
-
-def main(source:str,output_dir:str)-> None:
+def tts(source:str,output_dir:str)-> None:
     dict= get_text (source)
     
     for key in dict:
@@ -48,5 +38,25 @@ def main(source:str,output_dir:str)-> None:
         os.remove(f"{output_dir}/{title_wav}") # delete the file completle
         #send2trash(f"{output_dir}/{title_wav}") # moves the file to the trash bin 
 
-main(source,output)
+def CLI_check()-> tuple[str:str]: # outputs first the source than the output
+    
+    if len(sys.argv) < 2:
+        print("how to use the scrip: python 'main.py' 'path/to/input/pdf' 'path/to/output_dir/' output deafault is 'result' in the project root")
+        sys.exit(1)
+
+    elif len(sys.argv) >= 3:
+        output = sys.argv[2]
+        source =sys.argv[1]
+
+    else:
+        source=sys.argv[1]
+        output= "results"
+    return source, output
+
+def main():
+    source , output = CLI_check()
+
+    tts(source,output)
+
+main()
 sys.exit(0)
