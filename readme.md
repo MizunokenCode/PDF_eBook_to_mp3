@@ -3,7 +3,7 @@ creating mp3 audio from PDF-files using Supertonc3 from Huggingface
 
 you need uv pakage manager and python 3.11
 the libarys: Pydub and PyPDF2 
-and you need to install [supertonic](#https://github.com/supertone-oss-archive/supertonic) from Hugging face in the directory
+and you need to install supertonic (https://github.com/supertone-oss-archive/supertonic from Hugging face in the directory
 
 
 to use open the text_to_mp3 directory in VsCode and check if the virtual enviroment is aktive.
