@@ -19,11 +19,11 @@ def get_text(path,):
     split_by_line:list = content.splitlines()
     
     list_of_lines = check(split_by_line)
-
     del split_by_line
 
+
     chapters ={}
-    chap_name = ""
+    chap_name = "1"
     content = ""
 
     for line in range(0, len(list_of_lines)):
@@ -43,9 +43,11 @@ def get_text(path,):
             content += list_of_lines[line] + "\n "
             chapters[chap_name] = content
             content = ""
+        
+        elif "" == list_of_lines[line]:
+            continue
+        
         else:
             content += list_of_lines[line] + "\n "
 
     return chapters
-
-print(get_text("input/Jack of all trades.pdf"))
