@@ -5,7 +5,7 @@ import os
 
 
 
-def tts(source:str,output_dir:str)-> None: #creating .wav files and converting them to .mp3
+def tts(source:str,output_dir :str, voice :str, language :str)-> None: #creating .wav files and converting them to .mp3
     dict= get_text (source)
     
     for key in dict:
@@ -18,10 +18,10 @@ def tts(source:str,output_dir:str)-> None: #creating .wav files and converting t
         
  
         # Get a voice style
-        style = tts.get_voice_style(voice_name="F4") #M4
+        style = tts.get_voice_style(voice_name=voice) #M4
 
         # Generate speech
-        wav, duration = tts.synthesize(dict[key], lang="en", voice_style=style, verbose= True)
+        wav, duration = tts.synthesize(dict[key], lang=language, voice_style=style, verbose= True)
         # wav: np.ndarray, shape = (1, num_samples)
         # duration: np.ndarray, shape = (1,)
 
@@ -32,3 +32,4 @@ def tts(source:str,output_dir:str)-> None: #creating .wav files and converting t
         # convert the .wav file to an .mp3 file and deleting the .wav file
         AudioSegment.from_wav(f"{output_dir}/{title_wav}").export(f"{output_dir}/{title_mp3}", format="mp3")
         os.remove(f"{output_dir}/{title_wav}") # delete the file completle
+        print(f"converted {title_wav} in {title_mp3} and deleted {title_wav}")
