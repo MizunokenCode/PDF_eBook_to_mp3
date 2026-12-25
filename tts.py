@@ -6,8 +6,8 @@ import numpy as np
 
 
 
-def tts(source:str,output_dir :str, voice :str, language :str)-> None: #creating .wav files and converting them to .mp3
-    dict= get_text (source)
+def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)-> None: #creating .wav files and converting them to .mp3
+    dict= get_text (source, search_word)
     
     for key in dict:
         title_wav = key + ".wav"

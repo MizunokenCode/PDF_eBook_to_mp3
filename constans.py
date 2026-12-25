@@ -1,3 +1,4 @@
 OUTPUT_DIR = "results"
 DEFAULT_VOICE = "F4"
 DEFAULT_LANGUAGE = "en"
+SEARCH_WORD = "Chap."

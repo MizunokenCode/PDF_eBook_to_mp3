@@ -9,12 +9,13 @@ def CLI_check()-> tuple: # outputs first the source than the output
                 sys.exit(1)
     
     argv = sys.argv[2:]
-    options = "o:v:l:"
-    long_options = ["output=", "voice=", "langues="]
+    options = "o:v:l:s:"
+    long_options = ["output=", "voice=", "langues=", "search="]
     source = sys.argv[1]
     output= OUTPUT_DIR
     voice= DEFAULT_VOICE
     language = DEFAULT_LANGUAGE
+    search_word = SEARCH_WORD
     
     try:
         augments ,values = getopt.getopt(argv, options, long_options) #augments is the option/value pair and values is what's a unkown option
@@ -26,7 +27,9 @@ def CLI_check()-> tuple: # outputs first the source than the output
                 voice = cur_val
             elif cur_aug in ("-l", "--language"):
                 language = cur_val
+            elif cur_aug in ("-s", "--search"):
+                 search_word = cur_val
     except getopt.error as err:
         print(err)
 
-    return source, output, voice, language
+    return source, output, voice, language, search_word

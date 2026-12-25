@@ -7,7 +7,7 @@ from unsupported_check import check
 #print(page.extract_text())
 
 
-def get_text(path,):
+def get_text(path, search_word) -> dict[str:str]:
     content = ""
     reader =PdfReader(path)
     num_pages = len(reader.pages)
@@ -23,23 +23,23 @@ def get_text(path,):
 
 
     chapters ={}
-    chap_name = "1"
+    chap_name = f"{search_word} 0"
     content = ""
 
     for line in range(0, len(list_of_lines)):
         
-        if "Chapter" in list_of_lines[line]:
+        if search_word in list_of_lines[line]:
             chap_name = list_of_lines[line]
             content += list_of_lines[line] + "\n "
 
-        elif "Chapter" in list_of_lines[line -1]:
+        elif search_word in list_of_lines[line -1]:
             content += list_of_lines[line] + "\n " +"\n "
         
         elif line + 1 == len(list_of_lines):
             content += list_of_lines[line]
             chapters[chap_name] = content
 
-        elif "Chapter" in list_of_lines[line +1]:
+        elif search_word in list_of_lines[line +1]:
             content += list_of_lines[line] + "\n "
             chapters[chap_name] = content
             content = ""
