@@ -1,20 +1,34 @@
-creating mp3 audio from PDF-files using Supertonc3 from Huggingface
+# Discription
+This is a Tool that uses the TTS system Supertonic 3 from Hugging face to create .mp3 files from an PDF eBook as imput and split each chapter into a .mp3 file. using Python.
+This Tool works best with PDF Files that are formatted like this:
 
+Chap. (Number of the Chapter)
 
-you need uv pakage manager and python 3.11
-the libarys: Pydub and PyPDF2 
-and you need to install supertonic https://github.com/supertone-oss-archive/supertonic from Hugging face in the directory
+Chapter name
+
+content of the chapter
+
+and so on.
+
+## installation 
+1. create a Python 3.11.18 venv with the uv package manager. If you dont have uv installed follow https://docs.astral.sh/uv/getting-started/installation/
+2. Install Supertonic 3 look at https://huggingface.co/Supertone/supertonic-3 for help with that. on the first run you need to set the variable in tts.py line. 18 `auto_download to True` to Download the models when running the tool for the first time
+3. you need the Python Library: pathllib, pydub, PyPDF2
+4. for Pydub you also need to install FFMpeg you can use Webi https://webinstall.dev/ffmpeg/ for that, or follow the offical page https://ffmpeg.org/download.html
+
+## how to use
+1. first you enter the Virtual Environment(venv) of the project
+2. then you type `uv run main.py Path/to/input/file.pdf` in the CLI, after the input file you can use the Flags to customize the output
+3. when you get the error of unsupported Symbols add the Symbol to the list in **list_of_unsupportet_characters.py**
+4. when you want to change the Default values go to **constans.py**
 
 Flags:
 
-"-o" / "--output=" = defines the output directory
+"-o" / "--output=" = defines the output directory, default is "results/" in the project root
 
-"-v" / "--voice=" = wich voice style to use
+"-v" / "--voice=" = wich voice style to use, default is set to F4
 
-"-l" / "--langues=" = wich langues the tts will use to read
+"-l" / "--langues=" = wich langues the tts will use to read, deafault is English.
+For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages
 
-"-s" /"--search=" = the word that changes from one chapter to another
-
-to use open the text_to_mp3 directory in VsCode and check if the virtual enviroment is aktive.
-type "python main.py input/dir/file output/dir" in the CLI
-if no output is given the directory results/ in the project root will be used (it wont be generated on its own)
+"-s" /"--search=" = the word that changes from one chapter to another. Default is "Chap.
