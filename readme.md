@@ -6,8 +6,11 @@ the libarys: Pydub and PyPDF2
 and you need to install supertonic https://github.com/supertone-oss-archive/supertonic from Hugging face in the directory
 
 Flags:
+
 "-o" / "--output=" = defines the output directory
+
 "-v" / "--voice=" = wich voice style to use
+
 "-l" / "--langues=" = wich langues the tts will use to read
 
 to use open the text_to_mp3 directory in VsCode and check if the virtual enviroment is aktive.
