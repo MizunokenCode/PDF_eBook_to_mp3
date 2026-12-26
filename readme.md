@@ -12,7 +12,7 @@ and so on.
 
 ## installation 
 1. create a Python 3.11.18 venv with the uv package manager. If you dont have uv installed follow https://docs.astral.sh/uv/getting-started/installation/
-2. Install Supertonic 3 look at https://huggingface.co/Supertone/supertonic-3 for help with that. on the first run you need to set the variable in **tts.py line. 18 auto_download to True** to Download the models when running the tool for the first time
+2. Install Supertonic 3 look at https://huggingface.co/Supertone/supertonic-3 for help with that. on the first run you need to set the variable in **synthesize.py line. 12 auto_download to True** to Download the models when running the tool for the first time
 3. you need the Python Library: pathllib, pydub, PyPDF2, nltk 
 5. for Pydub you also need to install FFMpeg you can use Webi https://webinstall.dev/ffmpeg/ for that, or follow the offical page https://ffmpeg.org/download.html
 6. for nltk you need to remove the `#` in file **tts.py line 12** to download the sent tokenizer
@@ -27,7 +27,7 @@ Flags:
 
 "-o" / "--output=" = defines the output directory, default is "results/" in the project root
 
-"-v" / "--voice=" = wich voice style to use, default is set to F4
+"-v" / "--voice=" = wich voice style to use, default is set to M1
 
 "-l" / "--langues=" = wich langues the tts will use to read, deafault is English.
 For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages

@@ -1,12 +1,6 @@
 from PyPDF2 import PdfReader
 from unsupported_check import check
 
-#reader = PdfReader("py/input/Jack of all trades.pdf")
-#page = reader.pages[0]
-#print(len(reader.pages))
-#print(page.extract_text())
-
-
 def get_text(path, search_word) -> dict[str:str]:
     content = ""
     reader =PdfReader(path)

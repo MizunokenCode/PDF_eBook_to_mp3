@@ -4,9 +4,9 @@ from constans import *
 def CLI_check()-> tuple: # outputs first the source than the output
 
     if len(sys.argv) < 2:
-                print("""how to use the script: uv run 'main.py' 'path/to/input/pdf' 
-                for info on flags read README.md""")
-                sys.exit(1)
+        print("""how to use the script: uv run 'main.py' 'path/to/input/pdf' 
+        for info on flags read README.md""")
+        sys.exit(1)
     
     argv = sys.argv[2:]
     options = "o:v:l:s:"
@@ -16,6 +16,11 @@ def CLI_check()-> tuple: # outputs first the source than the output
     voice= DEFAULT_VOICE
     language = DEFAULT_LANGUAGE
     search_word = SEARCH_WORD
+
+    if not ".pdf" in source:
+         print("the input file needs to me a .pdf file")
+         sys.exit(1)
+    
     
     try:
         augments ,values = getopt.getopt(argv, options, long_options) #augments is the option/value pair and values is what's a unkown option
@@ -31,5 +36,7 @@ def CLI_check()-> tuple: # outputs first the source than the output
                  search_word = cur_val
     except getopt.error as err:
         print(err)
+
+
 
     return source, output, voice, language, search_word

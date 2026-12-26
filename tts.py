@@ -1,9 +1,8 @@
 from pydub import AudioSegment
-from supertonic import TTS
 from text import get_text
-import numpy as np
-from Trim_Trailing_silence import trim_trailing_silence
 import nltk
+from split300 import split_300
+from synthesize import synthesize
 
 
 
@@ -13,13 +12,6 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)
     
     for key in dict:
         title_mp3 = key + ".mp3"
-        
-        # Download the archived model to assets
-        model_dir = "assets"
-        tts = TTS(model="supertonic-3", model_dir=model_dir, auto_download=False)
- 
-        # Get a voice style
-        style = tts.get_voice_style(voice_name=voice) 
         
         # creating empty audio segment
         combined = AudioSegment.empty()
@@ -35,39 +27,37 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)
 
         for i in range(len(list_of_chunks)):
             print("====================================================")
-            print(f"processing chunk {i+1} of {len(list_of_chunks)-1} chunks ")
+            print(f"processing chunk {i+1} of {len(list_of_chunks)} chunks ")
 
-            # Generate speech
-            wav, duration = tts.synthesize(list_of_chunks[i], lang=language, voice_style=style)
-            # wav: np.ndarray, shape = (1, num_samples)
-            # duration: np.ndarray, shape = (1,)
-        
-            pcm_data = (np.clip(wav, -1.0, 1.0) * 32767).astype(np.int16)
-            # converts the sound array into 16bit (range -32,768 to 32,767) so pydub can use it
-            # and filters spike higher or lower tha 1, -1 
-            # .astype(np.int16) drops any additional decimal points to convert the array into 16bit
-
-            audio_segment = AudioSegment(
-                pcm_data.tobytes(), # converts pcm_data into raw bytes pydub can use
-                frame_rate = 44100, #defines the sample rate (speed)
-                sample_width= 2, # tells pydub how many bytes each sample takes in memory 2bytes = 16bits
-                channels = 1 # how many channels 1 is mono audio
-            )
-            audio ,ms = trim_trailing_silence(audio_segment)
-            combined += audio
-            cut_ms = ms /1000
-            duration -= cut_ms
-            combined_dur += duration
-            print(f"generated {duration}s of audio for Chunk {i+1}")
-            print("====================================================")
+            if len(list_of_chunks[i]) > 300:
+                chunk_dur = 0
+                split_chunk = split_300(list_of_chunks[i]) #splits a longer chunk longer than 300 in smaler parts
+                for chunk in split_chunk: #goes over every smaler chunk to make its audio
+                    audio , duration = synthesize(chunk,language,voice)
+                    print(chunk)
+                    combined += audio
+                    combined_dur += duration
+                    chunk_dur += duration
+                    print(f"genegated {duration}s audio for sup chunk in {i+1}")
+                print(f"generated {chunk_dur}s of audio for Chunk {i+1}")
+                print("====================================================")
+            
+            
+            
+            else: #if the chunk is shorter than 300 make its audio the normal way
+                audio, duration = synthesize(list_of_chunks[i],language, voice)
+                
+                combined += audio
+                combined_dur += duration
+                print(f"generated {duration}s of audio for Chunk {i+1}")
+                print("====================================================")
         
         combined.export(f"{output_dir}/{title_mp3}",format="mp3", bitrate="192k")
+        #exports aduio_segment in the path with the name as mp3 formart and 192k bitrate
         print("====================================================")
         print(f"generated {title_mp3} with a duration of {combined_dur}s")
         print(f"at Location: {output_dir}")
         print("====================================================")
-        #exports aduio_segment in the path with the name as mp3 formart abd 1*2k bitrate
         
         
-        #tts.save_audio(wav,f"{output_dir}/{title_wav}")
-        ###print(f"Generated {duration[0]:.2f}s of audio") 
+    

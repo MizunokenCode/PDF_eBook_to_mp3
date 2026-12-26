@@ -6,7 +6,6 @@ def check(split_by_lines) -> list[str:str]:
     a = ""
 
     for line in split_by_lines:
-        #if " " in line: # checks if the line as withe spaces
         words = line.split() #splits the line by withe spaces
         new_words = []
         for word in words:
@@ -31,11 +30,4 @@ def check(split_by_lines) -> list[str:str]:
         else:
             new_string = " ".join(new_words) #joins the words into a string
             list_of_lines.append(new_string) #add's the new string tp the list_of_lines
-
-        #elif any(char in line for char in unsupportet): #removes a line if its only unsupported fords and hase no space's
-            
-
-        #else:
-         #   list_of_lines.append(line) # add's good lines to the list_of_lines
-
     return list_of_lines
