@@ -9,6 +9,7 @@ import nltk
 
 def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)-> None: #creating .wav files and converting them to .mp3
     dict= get_text (source, search_word)
+    #nltk.download('punkt_tab')
     
     for key in dict:
         title_mp3 = key + ".mp3"
@@ -24,7 +25,6 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)
         combined = AudioSegment.empty()
         combined_dur = 0.0
         
-        #nltk.download('punkt_tab')
         
         list_of_chunks = nltk.sent_tokenize(dict[key])
         print("====================================================")
