@@ -15,7 +15,7 @@ and so on.
 2. Install Supertonic 3 look at https://huggingface.co/Supertone/supertonic-3 for help with that. on the first run you need to set the variable in **synthesize.py line. 12 auto_download to True** to Download the models when running the tool for the first time
 3. you need the Python Library: pathllib, pydub, PyPDF2, nltk 
 5. for Pydub you also need to install FFMpeg you can use Webi https://webinstall.dev/ffmpeg/ for that, or follow the offical page https://ffmpeg.org/download.html
-6. for nltk you need to remove the `#` in file **tts.py line 12** to download the sent tokenizer
+6. for nltk you need to remove the `#` in file **tts.py line 11** to download the sent tokenizer
 
 ## how to use
 1. first you enter the Virtual Environment(venv) of the project
