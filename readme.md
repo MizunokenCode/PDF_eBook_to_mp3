@@ -32,4 +32,4 @@ Flags:
 "-l" / "--langues=" = wich langues the tts will use to read, deafault is English.
 For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages
 
-"-s" /"--search=" = the word that changes from one chapter to another. Default is "Chap.
+"-s" /"--search=" = the word that changes from one chapter to another. Default is "Chap."
