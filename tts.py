@@ -3,6 +3,7 @@ from text import get_text
 import nltk
 from split300 import split_300
 from synthesize import synthesize
+from constans import *
 
 
 
@@ -29,7 +30,7 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)
             print("====================================================")
             print(f"processing chunk {i+1} of {len(list_of_chunks)} chunks ")
 
-            if len(list_of_chunks[i]) > 300:
+            if len(list_of_chunks[i]) > MAX_CHUNK_SIZE:
                 chunk_dur = 0
                 split_chunk = split_300(list_of_chunks[i]) #splits a longer chunk longer than 300 in smaler parts
                 for chunk in split_chunk: #goes over every smaler chunk to make its audio

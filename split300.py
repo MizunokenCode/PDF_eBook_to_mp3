@@ -1,5 +1,7 @@
+from constans import *
 
-def split_300(text :str, limit:int = 300) -> list[str]:
+
+def split_300(text :str, limit:int = MAX_CHUNK_SIZE) -> list[str]:
     chunks :list =[]
     while len(text) > limit: # as long as the text is longer than the limit
         split_index = text.rfind("\n",0, limit) #searches for the last "\n" before the limit
