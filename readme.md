@@ -33,3 +33,6 @@ Flags:
 For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages
 
 "-s" /"--search=" = the word that changes from one chapter to another. Default is "Chap.
+
+
+[![Boot.dev First Personal Project certificate](https://api.boot.dev/v1/static/certificate/dc6adc19-16f4-48d0-9e97-06056b3e6750)](https://www.boot.dev/certificates/dc6adc19-16f4-48d0-9e97-06056b3e6750)
