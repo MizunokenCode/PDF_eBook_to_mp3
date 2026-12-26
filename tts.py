@@ -34,7 +34,6 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)
                 split_chunk = split_300(list_of_chunks[i]) #splits a longer chunk longer than 300 in smaler parts
                 for chunk in split_chunk: #goes over every smaler chunk to make its audio
                     audio , duration = synthesize(chunk,language,voice)
-                    print(chunk)
                     combined += audio
                     combined_dur += duration
                     chunk_dur += duration
