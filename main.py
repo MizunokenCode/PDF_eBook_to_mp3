@@ -8,10 +8,10 @@ from pathlib import Path
 
 
 def main():
-    source, output, voice, language, search_word = CLI_check()
+    source, output, voice, language, search_word, file_check = CLI_check()
     Path(output).mkdir(parents=True, exist_ok=True)
 
-    tts(source,output, voice, language, search_word)
+    tts(source,output, voice, language, search_word, file_check)
 
 if __name__ == "__main__":
     main()

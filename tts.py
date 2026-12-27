@@ -4,15 +4,24 @@ import nltk
 from split300 import split_300
 from synthesize import synthesize
 from constans import *
+from pathlib import Path
 
 
-
-def tts(source:str,output_dir :str, voice :str, language :str, search_word :str)-> None: #creating .wav files and converting them to .mp3
+def tts(source:str,output_dir :str, voice :str, language :str, search_word :str, file_check :str)-> None: #creating .wav files and converting them to .mp3
     dict= get_text (source, search_word)
     #nltk.download('punkt_tab')
     
     for key in dict:
         title_mp3 = key + ".mp3"
+
+        file_path = Path(f"{output_dir}/{title_mp3}")
+        if file_check:
+            if file_path.is_file():
+                print("====================================================")
+                print(f"file {title_mp3} skipped because {file_path} already exist")
+                print("====================================================")
+                continue
+        
         
         # creating empty audio segment
         combined = AudioSegment.empty()

@@ -23,7 +23,7 @@ and so on.
 3. when you get the error of unsupported Symbols add the Symbol to the list in **list_of_unsupportet_characters.py**
 4. when you want to change the Default values go to **constans.py**
 
-Flags:
+## Flags
 
 "-o" / "--output=" = defines the output directory, default is "results/" in the project root
 
@@ -32,7 +32,9 @@ Flags:
 "-l" / "--langues=" = wich langues the tts will use to read, deafault is English.
 For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages
 
-"-s" /"--search=" = the word that changes from one chapter to another. Default is "Chap.
+"-s" / "--search=" = the word that changes from one chapter to another. Default is "Chap"
+
+"--skip=" = skips a Chapter if a file with the same name already exists Default is "True"
 
 
 [![Boot.dev First Personal Project certificate](https://api.boot.dev/v1/static/certificate/dc6adc19-16f4-48d0-9e97-06056b3e6750)](https://www.boot.dev/certificates/dc6adc19-16f4-48d0-9e97-06056b3e6750)

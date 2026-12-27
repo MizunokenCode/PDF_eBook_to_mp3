@@ -7,7 +7,7 @@ def trim_trailing_silence(
         silence_tresh_db :int =-45.0, 
         keep_paus_ms :int = 250,
         chunk_size_ms :int = 10
-        ) :
+        ) -> tuple:
  
     reversed_audio = audio.reverse() #reverses the audio to find the "leading silence"
     ms_to_trim = detect_leading_silence(
