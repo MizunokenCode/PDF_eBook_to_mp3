@@ -33,7 +33,7 @@ def CLI_check()-> tuple[str, str, str, str, str, str]: # outputs first the sourc
                 voice = cur_val
             elif cur_aug in ("-l", "--language"):
                 language = cur_val
-            elif cur_aug in ("-s", "--search"):
+            elif cur_aug in ("-s","--search"):
                  search_word = cur_val
             elif cur_aug in ("--skip"):
                 file_check = cur_val

@@ -20,7 +20,7 @@ and so on.
 ## how to use
 1. first you enter the Virtual Environment(venv) of the project
 2. then you type `uv run main.py Path/to/input/file.pdf` in the CLI, after the input file you can use the Flags to customize the output
-3. when you get the error of unsupported Symbols add the Symbol to the list in **list_of_unsupportet_characters.py**
+3. when you get the error of unsupported Symbols add the Symbol to the **unsupported** list in **list_of_unsupportet_characters.py** if you want to replace the meaning of an unsupported symbole add a tuple like this *(symbole, words that replace the symbole)* to the **to_replace** list
 4. when you want to change the Default values go to **constans.py**
 
 ## Flags
@@ -32,7 +32,7 @@ and so on.
 "-l" / "--langues=" = wich langues the tts will use to read, deafault is English.
 For a list of supported Langues and there codes look at https://huggingface.co/Supertone/supertonic-3#supported-languages
 
-"-s" / "--search=" = the word that changes from one chapter to another. Default is "Chap"
+"-s" /" --search=" = the word that changes from one chapter to another. Default is "Chap"
 
 "--skip=" = skips a Chapter if a file with the same name already exists Default is "True"
 

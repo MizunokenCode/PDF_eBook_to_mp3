@@ -1,5 +1,5 @@
 
-unsupportet =[
+unsupported =[
     "□",
     "#",
     "@",
@@ -16,5 +16,12 @@ unsupportet =[
     "¶",
     "§",
     "„",
-    "◇"
+    "◇",
+    "≠",
+    "\x13"
+]
+
+to_replace=[
+    ("≠","not equal to ")
+    
 ]

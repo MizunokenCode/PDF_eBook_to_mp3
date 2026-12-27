@@ -45,3 +45,4 @@ def get_text(path, search_word) -> dict[str:str]:
             content += list_of_lines[line] + "\n "
 
     return chapters
+

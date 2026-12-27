@@ -15,7 +15,7 @@ def tts(source:str,output_dir :str, voice :str, language :str, search_word :str,
         title_mp3 = key + ".mp3"
 
         file_path = Path(f"{output_dir}/{title_mp3}")
-        if file_check:
+        if file_check == True:
             if file_path.is_file():
                 print("====================================================")
                 print(f"file {title_mp3} skipped because {file_path} already exist")
